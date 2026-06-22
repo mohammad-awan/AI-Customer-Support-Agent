@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin Approval Panel</title>
+
+    <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body>
+    <main class="admin-shell">
+        <header class="admin-header">
+            <div>
+                <h1>Human Approval Panel</h1>
+                <p>Review risky AI agent actions before they are completed.</p>
+            </div>
+
+            <div class="header-actions">
+                <a href="/agent" class="link-btn">Open Chatbot</a>
+                <button id="refreshButton">Refresh</button>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Requests</span>
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="stat-card warning">
+                <span>Pending</span>
+                <strong id="pendingCount">0</strong>
+            </div>
+
+            <div class="stat-card success">
+                <span>Approved</span>
+                <strong id="approvedCount">0</strong>
+            </div>
+
+            <div class="stat-card danger">
+                <span>Rejected</span>
+                <strong id="rejectedCount">0</strong>
+            </div>
+        </section>
+
+        <section class="table-card">
+            <div class="table-header">
+                <h2>Approval Requests</h2>
+                <p>Refund and other risky actions appear here.</p>
+            </div>
+
+            <div id="loadingBox" class="loading-box">
+                Loading approval requests...
+            </div>
+
+            <div id="emptyBox" class="empty-box hidden">
+                No approval requests found.
+            </div>
+
+            <div class="table-wrap">
+                <table id="approvalsTable" class="hidden">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Order</th>
+                            <th>Action</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Reviewed By</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="approvalsBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
